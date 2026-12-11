@@ -1,3 +1,4 @@
+
 # Partner 2 — Answers
 
 ## Warm-up, no AI
@@ -10,39 +11,48 @@
 
 ---
 
-## Station B. Core Agent Components (slides 10–13)
+## Station B. Agent components (slides 10–13)
 
 **Explore (no AI)**
 
-- **B1.** With a deterministic policy, the agent selects the action with a fixed probability. In the recorded demonstration, Right was selected 100% of the time, while Up was selected 0% of the time.
-- **B2.** With a stochastic policy assigning 0.7 probability to Right and 0.3 to Up, the recorded combined sample showed 136 Right actions and 64 Up actions out of 200. This corresponds to 68% Right and 32% Up.
-- **B3.** When both actions have a probability of 0.5, the agent has an equal chance of choosing Right or Up. The demonstration displayed 50% for each action.
-- **Value function:** Estimates the expected return from being in a particular state.
-- **Q-function:** Estimates the expected return from taking a particular action in a state and then following a policy.
-- **Model:** Represents how the environment changes and what rewards it provides.
+- **B1.** With the deterministic policy, Right was selected in all 100 samples (100 Right, 0 Up). With the stochastic policy (Right = 0.7, Up = 0.3), the recorded combined result was 136 Right and 64 Up out of 200 samples. The separate counts for each 100-sample trial were not recorded.
+
+- **B2.** At π(Right|s₅) = 0.5, the arrows show equal probabilities for Right and Up. At π(Right|s₅) = 1.0, the agent always chooses Right, so the Up action has zero probability.
+
+- **B3.** The cell beside the trophy has a value of −1, while the starting cell has a value of −7. A value of −8 represents an expected return of −8, equivalent to approximately eight steps when each step costs −1.
+
+**Value function:** Estimates the expected return from being in a particular state.
+
+**Q-function:** Estimates the expected return from taking a particular action in a state and then following a policy.
+
+**Model:** Represents how the environment changes and what rewards it provides.
 
 **Ask**
 
-**Prompt 1: What is the difference between a value function and a Q-function?**
+**Prompt 1: What is the difference between Vπ(s) and Qπ(s, a)? Why can Q choose actions without transition probabilities, while V alone cannot?**
 
-A value function evaluates a state by estimating the expected future return from that state. A Q-function evaluates a state-action pair, estimating the expected return when a particular action is selected. The Q-function is useful when comparing which action is better in the same state.
+Vπ(s) represents the expected total future reward when starting in state s and following policy π. Qπ(s, a) represents the expected total future reward when starting in state s, taking action a, and then following policy π.
 
-**Prompt 2: If the probability of choosing Right is 0.7 and there are 100 samples, how many Right actions should we expect?**
+For example, in a grid maze, V tells us how valuable a particular cell is, while Q tells us how valuable moving Up, Down, Left, or Right from that cell would be.
+
+An agent with Q-values can compare available actions directly and select the one with the highest value. An agent with only V-values needs transition probabilities to calculate the expected value of each possible action using the values of the possible next states.
+
+**Prompt 2: If π(Right|s₅) = 0.7 and π(Up|s₅) = 0.3, and the agent samples 100 actions, how many will be Right?**
 
 Expected Right actions = 100 × 0.7 = **70**.
 
-This is an expected count, not a guaranteed result. Random sampling may produce a slightly different number.
+This is an expected count, not a guaranteed result. Random sampling may produce a slightly different number. Therefore, approximately 70 is the correct answer rather than exactly 70.
 
-**Own prompt: What is the difference between model-based and model-free reinforcement learning?**
+**Own prompt: Is the robot on slide 5 model-based or model-free, and what would it need to become model-based?**
 
-Model-based reinforcement learning uses a representation of the environment to predict possible next states and rewards. Model-free reinforcement learning learns from experience without relying on an explicit environment model.
+The robot on slide 5 is presented as model-free because it learns through trial and error by interacting with the maze and receiving feedback. The demonstration does not show it using an internal model to predict future outcomes.
+
+To become model-based, it would need a model of the environment that describes possible next states and the rewards associated with its actions. It could then use this information to predict outcomes before choosing an action.
 
 **Verify**
 
 - The deterministic policy consistently selects its designated action.
 - The stochastic policy's observed 136 Right and 64 Up results are reasonably close to its intended 70% and 30% probabilities.
-- The expected number of Right actions in 100 samples is 70.
-- The value and Q-function explanations agree with their respective purposes: evaluating states versus evaluating state-action pairs.
-
----
-
+- The expected number of Right actions in 100 samples is 70, but random sampling does not guarantee exactly 70.
+- The value and Q-function explanations distinguish evaluating a state from evaluating a particular action in that state.
+- The model-free explanation agrees with the slide's description of learning through interaction and feedback.
